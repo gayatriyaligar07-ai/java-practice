@@ -29,13 +29,14 @@ pipeline {
         }
     }
 
-    post {
-        success {
-            echo 'BUILD AND TEST SUCCESSFUL!'
-        }
-
-        failure {
-            echo 'BUILD OR TEST FAILED!'
-        }
+   post {
+    always {
+        junit '**/target/surefire-reports/*.xml'
+    }
+    success {
+        echo 'BUILD AND TEST SUCCESSFUL!'
+    }
+    failure {
+        echo 'BUILD OR TEST FAILED!'
     }
 }
